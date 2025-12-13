@@ -1,5 +1,5 @@
 <?php
-
+declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Models\Play;
@@ -7,11 +7,46 @@ use App\Models\User;
 use Illuminate\Http\Request;
 //use Laravel\Sanctum\PersonalAccessToken;
 
+/**
+ * @OA\Tag(
+ *     name="Plays",
+ *     description="Endpoints for managing player plays."
+ * )
+ */
 class PlayController extends Controller
 {
-    // Roll the dice and store the new play
+    /**
+     * @OA\Post(
+     *     path="/api/players/{id}/plays",
+     *     tags={"Plays"},
+     *     summary="Record a new play for a player",
+     *     @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         description="ID of the player",
+     *         required=true,
+     *         @OA\Schema(type="integer", example=1)
+     *     ),
+     *     @OA\Response(
+     *         response=201,
+     *         description="Play recorded successfully",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="message", type="string", example="Play recorded successfully."),
+     *             @OA\Property(property="play", type="object", ref="#/components/schemas/Play")
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=403,
+     *         description="Forbidden",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="message", type="string", example="Forbidden.")
+     *         )
+     *     )
+     * )
+     */
     public function play(Request $request, $id)
     {
+        // Roll the dice and store the new play
         $request->headers->set('Accept', 'application/json');
         $user = $request->user();
 
@@ -42,9 +77,37 @@ class PlayController extends Controller
     }
 
 
-    // Delete all plays for a specific player
+    /**
+     * @OA\Delete(
+     *     path="/api/players/{id}/plays",
+     *     tags={"Plays"},
+     *     summary="Delete all plays for a specific player",
+     *     @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         description="ID of the player",
+     *         required=true,
+     *         @OA\Schema(type="integer", example=1)
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="All plays for the player have been deleted",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="message", type="string", example="All plays for user johnd have been deleted.")
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=403,
+     *         description="Forbidden",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="message", type="string", example="Forbidden.")
+     *         )
+     *     )
+     * )
+     */
     public function destroy(Request $request, $id)
     {
+        // Delete all plays for a specific player
         $request->headers->set('Accept', 'application/json');
         $user = $request->user();
         if ($user->id != $id) {
@@ -59,9 +122,42 @@ class PlayController extends Controller
     }
 
 
-    // Get all plays for a specific player
+    /**
+     * @OA\Get(
+     *     path="/api/players/{id}/plays",
+     *     tags={"Plays"},
+     *     summary="Get all plays for a specific player",
+     *     @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         description="ID of the player",
+     *         required=true,
+     *         @OA\Schema(type="integer", example=1)
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="List of all plays for the player",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="message", type="string", example="All plays for user johnd"),
+     *             @OA\Property(
+     *                 property="plays",
+     *                 type="array",
+     *                 @OA\Items(ref="#/components/schemas/Play")
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=403,
+     *         description="Forbidden",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="message", type="string", example="Forbidden.")
+     *         )
+     *     )
+     * )
+     */
     public function history(Request $request, $id)
     {
+        // Get all plays for a specific player
         $request->headers->set('Accept', 'application/json');
         $user = $request->user();
         if ($user->id != $id) {
@@ -77,9 +173,46 @@ class PlayController extends Controller
     }
 
 
-    // Update a player's name
+    /**
+     * @OA\Put(
+     *     path="/api/players/{id}",
+     *     tags={"Players"},
+     *     summary="Update a player's name and nickname",
+     *     @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         description="ID of the player",
+     *         required=true,
+     *         @OA\Schema(type="integer", example=1)
+     *     ),
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\JsonContent(
+     *             required={"name"},
+     *             @OA\Property(property="name", type="string", example="John Doe"),
+     *             @OA\Property(property="nickname", type="string", example="johnd")
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="User data updated successfully",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="message", type="string", example="User data updated successfully."),
+     *             @OA\Property(property="user", type="object", ref="#/components/schemas/User")
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=403,
+     *         description="Forbidden",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="message", type="string", example="Forbidden.")
+     *         )
+     *     )
+     * )
+     */
     public function update(Request $request, $id)
     {
+        // Update a player's name and nickname
         $request->headers->set('Accept', 'application/json');
         $user = $request->user();
         if ($user->id != $id) {
@@ -103,3 +236,4 @@ class PlayController extends Controller
     }
     
 }
+?>

@@ -1,5 +1,5 @@
 <?php
-
+declare(strict_types=1);
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
@@ -9,6 +9,20 @@ use Illuminate\Notifications\Notifiable;
 use Illuminate\Validation\ValidationException;
 use Laravel\Sanctum\HasApiTokens;
 
+/**
+ * @OA\Schema(
+ *     schema="User",
+ *     type="object",
+ *     title="User",
+ *     required={"name", "email", "password", "role"},
+ *     @OA\Property(property="id", type="integer", example=1),
+ *     @OA\Property(property="name", type="string", example="John Doe"),
+ *     @OA\Property(property="nickname", type="string", example="johnd"),
+ *     @OA\Property(property="email", type="string", format="email", example="K6A9o@example.com"),
+ *     @OA\Property(property="created_at", type="string", format="date-time", example="2023-09-01T10:00:00Z"),
+ *     @OA\Property(property="updated_at", type="string", format="date-time", example="2023-09-01T10:00:00Z")
+ * )
+ */
 class User extends Authenticatable
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
@@ -92,3 +106,4 @@ class User extends Authenticatable
     }
 
 }
+?>

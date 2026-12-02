@@ -3,15 +3,15 @@
 
 ## API ENDPOINTS
 
-POST /players : create a player.
-PUT /players/{id} : update player's name.
-POST /players/{id}/games/ : player's throw dice, outcome gets stored in database.
-DELETE /players/{id}/games: deletes ALL plays of a given player (full history) from database.
-GET /players: returns ALL players and average success rate for each of them.
-GET /players/{id}/games: returns the outcomes of ALL plays of a given player.
-GET /players/ranking: returns the average success rate of ALL players... (not the same than average success rate of ALL throws).
-GET /players/ranking/loser: returns player with LOWEST success rate.
-GET /players/ranking/winner: returns player with HIGHEST success rate..
+- POST /players : create a player.
+- PUT /players/{id} : update player's name.
+- POST /players/{id}/games/ : player's throw dice, outcome gets stored in database.
+- DELETE /players/{id}/games: deletes ALL plays of a given player (full history) from database.
+- GET /players: returns ALL players and average success rate for each of them.
+- GET /players/{id}/games: returns the outcomes of ALL plays of a given player.
+- GET /players/ranking: returns the average success rate of ALL players... (not the same than average success rate of ALL throws).
+- GET /players/ranking/loser: returns player with LOWEST success rate.
+- GET /players/ranking/winner: returns player with HIGHEST success rate..
 
 
 ## DEVELOPER ENVIRONMENT SETUP

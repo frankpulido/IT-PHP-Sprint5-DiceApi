@@ -26,15 +26,15 @@ Create the unit tests for integration in the application. You will work by apply
 
 ## API ENDPOINTS
 
-POST /players : create a player.
-PUT /players/{id} : update player's name.
-POST /players/{id}/games/ : player's throw dice, outcome gets stored in database.
-DELETE /players/{id}/games: deletes ALL plays of a given player (full history) from database.
-GET /players: returns ALL players and average success rate for each of them.
-GET /players/{id}/games: returns the outcomes of ALL plays of a given player.
-GET /players/ranking: returns the average success rate of ALL players... (not the same than average success rate of ALL throws).
-GET /players/ranking/loser: returns player with LOWEST success rate.
-GET /players/ranking/winner: returns player with HIGHEST success rate..
+- POST /players : create a player.
+- PUT /players/{id} : update player's name.
+- POST /players/{id}/games/ : player's throw dice, outcome gets stored in database.
+- DELETE /players/{id}/games: deletes ALL plays of a given player (full history) from database.
+- GET /players: returns ALL players and average success rate for each of them.
+- GET /players/{id}/games: returns the outcomes of ALL plays of a given player.
+- GET /players/ranking: returns the average success rate of ALL players... (not the same than average success rate of ALL throws).
+- GET /players/ranking/loser: returns player with LOWEST success rate.
+- GET /players/ranking/winner: returns player with HIGHEST success rate.
 
 
 ## NEXT STEPS : EXPLORE
@@ -44,17 +44,17 @@ GET /players/ranking/winner: returns player with HIGHEST success rate..
 
 
 ## DEVELOPER ENVIRONMENT SETUP
-1) Hardware : developed with an iMac (Retina 4K, 21.5-inch, Late 2015). Processor : 3,3 GHz Quad-Core Intel Core i7. Operating System : macOS Monterrey 12.7.6
-2) Software :
+1. Hardware : developed with an iMac (Retina 4K, 21.5-inch, Late 2015). Processor : 3,3 GHz Quad-Core Intel Core i7. Operating System : macOS Monterrey 12.7.6
+2. Software :
 - XAMPP (php and MariaDB)
 - Laravel : implemented Bearer Token authentication with Sanctum.
 - Postman
-3) Database
+3. Database
 - Development : MariaDB
 - Testing : SQLite
 
 Constrains : Sanctum instead of Passport.
-I could not install Laravel Passport. My XAMPP php.ini (MacOS) doesn't allow to activate sodium extension, all extensions come pre-built in the package and sodium extension is non-existent in .so file.
+I could not install Laravel Passport. My XAMPP php.ini (MacOS) doesn't allow to activate sodium extension, all extensions come pre-built in the package and sodium extension is non-existent in `.so` file.
 I decided to move on with Sanctum instead.
 
 ## KISS PRINCIPLE
@@ -62,84 +62,104 @@ I decided to move on with Sanctum instead.
 Sanctum offers the possibility to assign "abilities" to Tokens and require such abilities to access and endpoint. I considered that using this functionality only added unnecessary complexity to the api.
 (I am coping with a tendency to develop over-engineered solutions).
 
+
 ## GITFLOW
 
 I worked on main branch until I had prepared Models and Migrations.
 Once having everything set to work with roles and token authentication I created the develop branch.
 
 OK, here we go :
-1/ auth-setup : prepare model User and controllers methods for Sanctum token and role check
-2/ tdd : start with PHPUnit testing, starting by testing role restricted access to endpoints
+1. auth-setup : prepare model User and controllers methods for Sanctum token and role check
+2. tdd : start with PHPUnit testing, starting by testing role restricted access to endpoints
 
+```txt
 main
 └── develop
     ├── feature/auth-setup          (Sanctum + roles setup)
     ├── feature/tdd                 (prepare tdd for all controller methods)
-    ├── feature/game-actions       (authenticated gamer actions : roll dice, show plays, delete plays, update name and/or nickname)
+    ├── feature/game-actions        (authenticated gamer actions : roll dice, show plays, delete plays, update name and/or nickname)
     └── feature/admin-statistics    (store, index, ranking, winner, loser)
+```
 
 
 ### GITGLOW STRATEGY - WORKFLOW FOR SOLO DEVELOPER
 
-FOR EACH feature/name branch :
+**FOR EACH feature/name branch :**
 
 Being on develop branch :
+```bash
 git checkout -b feature/name develop
-(or just git checkout -b feature/name)
+```
+(or just `git checkout -b feature/name`)
 
 Branch is created and you auto checkout to it.
 
-On feature/name branch :
-1- git commit -m "commit description"
-2- git push origin feature/name (first time : git push -u origin feature/name)
-(repeat 1 and 2 as many times you want/need until ready to merge with develop)
-3- git checkout develop
+**On feature/name branch :**
+```bash
+git commit -m "commit description"
+git push origin feature/name (first time : git push -u origin feature/name)
+#(repeat 1 and 2 as many times you want/need until ready to merge with develop)
+git checkout develop
+```
 
-On develop branch
-4- git merge feature/name
-5- git push origin develop
-6- git branch -d feature/name
-
+**On develop branch :**
+```bash
+git merge feature/name
+git push origin develop
+git branch -d feature/name
+```
 The feature/name branch is kept intact on origin but deleted locally.
-In case you need to work on same feature again :
 
-7- git checkout -b feature/name develop
-(branch feature/name is recreated)
-8- Repeat process from 1 to 6
+**In case you need to work on same feature again :**
+```bash
+git checkout -b feature/name develop
 
-When recreating the feature branch with the same name and pushing it to origin (git push origin feature/name) the remote repository behaves as if it was the same branch (never deleted locally). 
+```
+Branch feature/name is recreated.
+Repeat process from 1 to 6.
+When recreating the feature branch with the same name and pushing it to origin (git push origin feature/name)
 
 A ChatGPT advise :
 Over time you accumulate stale remote-tracking branches locally. Clean them from time to time :
+```bash
 git fetch --prune
+```
 
 
 ### GITGLOW STRATEGY - WORKFLOW FOR DEVELOPER'S TEAM
 
-1- Update develop locally and create branch feature/name
+1. Update develop locally and create branch feature/name
 git checkout develop
 git pull origin develop
 git checkout -b feature/name
 
-2- Push feature/name branch to origin
+2. Push feature/name branch to origin
+```bash
 git push -u origin feature/name
+```
 
-3- Develop and commit changes. Push to origin
+4. Develop and commit changes. Push to origin
+```bash
 git add .
 git commit -m "Feature work"
 git push
+```
 
-4- Merge feature/name into develope remotely
+5. Merge feature/name into develope remotely
 - Open Pull Request (PR) in GitHub
 - Review, approve and merge the PR
 
-5- Delete Feature Branch
+5. Delete Feature Branch
+```bash
 git branch -d feature/name (Local)
 git push origin --delete feature/name (Remote)
+```
 
-6- Update develop locally
+6. Update develop locally
+```bash
 git checkout develop
 git pull origin develop
+```
 
 
 ## REGARDING REGISTRY AND AUTHENTICATION (AuthController)
@@ -158,43 +178,44 @@ Drawbacks:
 
 Having both functions ("register" in AuthController and "store" in PlayerController) makes sense since they serve different purposes:
 
-1. REGISTER in AuthController
+1. REGISTER in **AuthController**
 
-    Purpose: Handles user registration via a public-facing form.
-    Role: Typically, it:
-        Validates user input.
-        Creates a user account.
-        Sends a confirmation email (if email verification is implemented).
-    Scope: It’s used during initial user signup.
+- Purpose: Handles user registration via a public-facing form.
+- Role: Typically, it:
+    - Validates user input.
+    - Creates a user account.
+    - Sends a confirmation email (if email verification is implemented).
+- Scope: It’s used during initial user signup.
 
-2. STORE in PlayerController
+2. STORE in **PlayerController**
 
-    Purpose: Handles creating new players, usually by an admin or an authenticated user with permission to access the endpoint.
-    Role: Typically, it:
-        Requires the user to be authenticated (e.g., an admin adding players).
-        Assumes the email is already verified if email verification is implemented.
-    Scope: It’s restricted to specific roles (e.g., admin).
+- Purpose: Handles creating new players, usually by an admin or an authenticated user with permission to access the endpoint.
+- Role: Typically, it:
+    - Requires the user to be authenticated (e.g., an admin adding players).
+    - Assumes the email is already verified if email verification is implemented.
+- Scope: It’s restricted to specific roles (e.g., admin).
 
-Key Differences
-Aspect	        REGISTER (AuthController)	        STORE (PlayerController)
-Accessibility	Public-facing (unauthenticated)     Restricted to specific roles (e.g., admin)
-Verification	Usually sends email confirmation	Assumes email is already verified
-Use Case	    User signing up for the app         Admin creating new players
+**Key Differences**
+| Aspect	        | REGISTER (AuthController)	        | STORE (PlayerController)
+| ----------------- | --------------------------------- | ------------------------------------------ |
+| Accessibility     | Public-facing (unauthenticated)   | Restricted to specific roles (e.g., admin) |
+| Verification      | Usually sends email confirmation  | Assumes email is already verified          |
+| Use Case          | User signing up for the app       | Admin creating new players                 |
 
 
 ## PHP UNIT : FEATURE TESTS
 
 The migrations of the production environment are set for MariaDB. The testing environment is set for SQLite.
 
-AuthControllerTest:
+**AuthControllerTest:**
     Repeats user registration and token creation for each test.
     Prioritizes test independence over DRY.
 
-AdminControllerTest:
+**AdminControllerTest:**
     Uses setUp for centralized user and token creation.
     Prioritizes DRY while reusing shared setup for all tests.
 
-PlayControllerTest :
+**PlayControllerTest :**
     Uses.
     Prioritizes.
 
@@ -203,56 +224,16 @@ PlayControllerTest :
 https://youtu.be/fTDwgT84SME?si=JHb7Vid7gACu7fCG
 
 To install swagger run the following command :
-    composer require "darkaonline/l5-swagger"
+```bash
+composer require "darkaonline/l5-swagger"
+```
+
 Then publish configuration running this command :
-    php artisan vendor:publish --provider "L5Swagger\L5SwaggerServiceProvider"
+```bash
+php artisan vendor:publish --provider "L5Swagger\L5SwaggerServiceProvider"
+```
+
 Once Swagger code is included in Models and Controllers execute :
-    php artisan l5-swagger:generate
-
-
-## TUTORIALS & OTHER RESOURCES
-
-In convenient chronological order to prepare for the API development :
-
-POSTMAN SERIE : INTRO TO APIs (3 episodios)
-https://www.youtube.com/playlist?list=PLM-7VG-sgbtA-MUiVgE-SwK_RkYgesikH
-
-HITESH CHOUDHARY : What is Postman and why everyone use it ?
-https://youtu.be/A36VQFdIAkI?
-
-POSTMAN SERIE : INTRO TO POSTMAN (6 episodios)
-https://youtube.com/playlist?list=PLM-7VG-sgbtAgGq_pef5y_ruIUBPpUgNJ&si=72l03SQqGNsFQsjq
-
-CHAI ASSERTION LIBRARIES : To design PostMan requests
-https://www.chaijs.com/guide/
-https://www.chaijs.com/
-
-FAZT CODE : Crea una REST API CRUD en Laravel desde Cero
-https://www.youtube.com/watch?v=eLI8c_NtkBk
-
-ENVATO TUTS+ : How to Build a REST API With Laravel: PHP Full Course
-https://www.youtube.com/watch?v=YGqCZjdgJJk
-
-LEARN WITH JON : Laravel 11 API CRUD app with Authentication using Laravel Sanctum course 2024 | Part 1/2 (2 episodios)
-https://youtu.be/LmMJB3STuU4?
-https://youtu.be/7pCDK321ckE? : IMPORTANT FROM MINUTE 21:00
-
-ALFREDO MENDOZA : CRUD aplicando TDD en Laravel
-https://youtu.be/_GwqxAi_ly0?si=kWJudLybfilf3aE6
-
-https://www.youtube.com/watch?v=UjA-16diixc
-https://www.youtube.com/watch?v=_t9l2TwGioc
-
-
-LARAPHANT : Laravel Passport Rest API Authentication Tutorial
-https://youtu.be/Qykdok80I9U
-
-FAZT CODE : Laravel & MySQL Despliegue en Railway desde cero
-https://youtu.be/uU7tWbyqKXc?si=n9HcZJwy10w9N4Sw
-
-
-https://youtu.be/A36VQFdIAkI?si=FfpasOVFAyXszfIy
-
-https://www.youtube.com/watch?v=dfWEhh0mVYc&list=PLh-F6-XbduO_PidlrQWUTCW0PitcBRV8Q
-
-https://www.souysoeng.com/2024/07/laravel-11-passport-rest-api.html?m=1
+```bash
+php artisan l5-swagger:generate
+```
